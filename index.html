@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sumit Halingali Jain (@damnbro_sumit) | AI, ML & Prompt Engineer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-deep: #04060c;
+            --surface: rgba(255, 255, 255, 0.035);
+            --surface-hover: rgba(255, 255, 255, 0.07);
+            --border-subtle: rgba(255, 255, 255, 0.09);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --nvidia: #76b900;
+            --nvidia-glow: rgba(118, 185, 0, 0.35);
+            --cyan: #06b6d4;
+            --cyan-glow: rgba(6, 182, 212, 0.28);
+            --violet: #a855f7;
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(118, 185, 0, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(118, 185, 0, 0.035) 1px, transparent 1px);
+            background-size: 38px 38px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            pointer-events: none;
+            animation: drift 10s ease-in-out infinite alternate;
+        }
+
+        .orb-green {
+            width: 460px;
+            height: 460px;
+            background: radial-gradient(circle, var(--nvidia-glow), transparent 70%);
+            top: -140px;
+            left: -120px;
+        }
+
+        .orb-cyan {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--cyan-glow), transparent 70%);
+            bottom: -160px;
+            right: -130px;
+            animation-delay: -5s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, 22px) scale(1.1); }
+        }
+
+        nav {
+            position: sticky;
+            top: 14px;
+            z-index: 100;
+            max-width: 980px;
+            margin: 14px auto 0;
+            padding: 12px 22px;
+            background: rgba(9, 13, 24, 0.82);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--nvidia); }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover { color: var(--nvidia); }
+
+        .container {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 24px 20px 70px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 54px 8px 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(118, 185, 0, 0.12);
+            border: 1px solid rgba(118, 185, 0, 0.35);
+            color: var(--nvidia);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            margin-bottom: 22px;
+        }
+
+        .dot-live {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--nvidia);
+            box-shadow: 0 0 10px var(--nvidia);
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.35; transform: scale(0.85); }
+        }
+
+        .hero h1 {
+            font-size: clamp(2.3rem, 6vw, 4.1rem);
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            line-height: 1.08;
+            background: linear-gradient(135deg, #ffffff 25%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 12px;
+        }
+
+        .handle {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--cyan);
+            font-size: 1.02rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            max-width: 670px;
+            margin: 0 auto 28px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .hero p strong { color: var(--text-main); }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-nvidia {
+            background: linear-gradient(135deg, var(--nvidia), #588b00);
+            color: #05070e;
+            box-shadow: 0 6px 24px var(--nvidia-glow);
+        }
+
+        .btn-nvidia:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--nvidia-glow);
+        }
+
+        .btn-glass {
+            background: var(--surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-subtle);
+            backdrop-filter: blur(12px);
+        }
+
+        .btn-glass:hover {
+            border-color: var(--cyan);
+            background: var(--surface-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Terminal + Interactive Mode Switcher */
+        .terminal {
+            background: #080c16;
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            overflow: hidden;
+            margin: 18px 0 58px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+        }
+
+        .terminal-top {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 11px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .terminal-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .t-dot { width: 11px; height: 11px; border-radius: 50%; }
+        .t-red { background: #ef4444; }
+        .t-amber { background: #f59e0b; }
+        .t-green { background: #10b981; }
+
+        .terminal-title {
+            margin-left: 6px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .mode-tabs {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 4px 11px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mode-btn.active,
+        .mode-btn:hover {
+            background: rgba(118, 185, 0, 0.16);
+            color: var(--nvidia);
+            border-color: rgba(118, 185, 0, 0.45);
+        }
+
+        .terminal-code {
+            padding: 22px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.86rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            overflow-x: auto;
+        }
+
+        .t-cmd { color: var(--nvidia); }
+        .t-key { color: var(--cyan); }
+        .t-str { color: #f8fafc; }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .section-title i { color: var(--nvidia); }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin-bottom: 58px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            margin-bottom: 58px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 20px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(118, 185, 0, 0.45);
+            background: var(--surface-hover);
+        }
+
+        .icon-box {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 16px;
+            background: rgba(118, 185, 0, 0.14);
+            color: var(--nvidia);
+        }
+
+        .icon-box.cyan { background: rgba(6, 182, 212, 0.14); color: var(--cyan); }
+        .icon-box.violet { background: rgba(168, 85, 247, 0.14); color: var(--violet); }
+
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.62;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .pill {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 4px 11px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            width: fit-content;
+            background: rgba(6, 182, 212, 0.14);
+            color: var(--cyan);
+        }
+
+        .pill.green {
+            background: rgba(118, 185, 0, 0.15);
+            color: var(--nvidia);
+        }
+
+        .pill.violet {
+            background: rgba(168, 85, 247, 0.16);
+            color: #d8b4fe;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .tags span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 4px 10px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #cbd5e1;
+        }
+
+        .card-link {
+            margin-top: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: var(--nvidia);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+        }
+
+        .card-link:hover { text-decoration: underline; }
+
+        .connect-box {
+            text-align: center;
+            padding: 40px 24px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(118, 185, 0, 0.09), rgba(6, 182, 212, 0.09));
+            border: 1px solid rgba(118, 185, 0, 0.25);
+        }
+
+        .connect-box h2 {
+            font-size: 1.75rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .connect-box p {
+            max-width: 540px;
+            margin: 0 auto 24px;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 52px;
+            padding-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer span { color: var(--nvidia); font-weight: 700; }
+
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0d1424;
+            color: var(--text-main);
+            border: 1px solid var(--nvidia);
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(12px);
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 200;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 620px) {
+            .nav-links { display: none; }
+            .hero { padding-top: 34px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-green"></div>
+    <div class="orb orb-cyan"></div>
+
+    <nav>
+        <a href="#" class="brand"><span>&gt;_</span> damnbro_sumit</a>
+        <div class="nav-links">
+            <a href="#terminal">Terminal</a>
+            <a href="#domains">Domains</a>
+            <a href="#builds">Builds</a>
+            <a href="#sidequests">Side Quests</a>
+            <a href="#connect">Connect</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="hero">
+            <div class="badge">
+                <span class="dot-live"></span>
+                13 Y.O. PROMPT ENGINEER • AI/ML • NVIDIA TECH
+            </div>
+            <h1>Sumit Halingali Jain</h1>
+            <div class="handle">@damnbro_sumit</div>
+            <p>
+                Running <strong>Llama models offline</strong> straight off a pendrive with zero internet and zero data servers, engineering sharp <strong>prompts &amp; ML workflows</strong>, exploring <strong>NVIDIA</strong> compute, and shipping fast web builds from mobile.
+            </p>
+            <div class="btn-row">
+                <a href="https://github.com/alphasumit18" target="_blank" rel="noopener" class="btn btn-nvidia">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://www.instagram.com/damnbro_sumit/" target="_blank" rel="noopener" class="btn btn-glass">
+                    <i class="fa-brands fa-instagram"></i> @damnbro_sumit
+                </a>
+                <button type="button" class="btn btn-glass" id="copySourceBtn">
+                    <i class="fa-regular fa-copy"></i> Copy HTML
+                </button>
+            </div>
+        </header>
+
+        <section id="terminal" class="terminal">
+            <div class="terminal-top">
+                <div class="terminal-left">
+                    <span class="t-dot t-red"></span>
+                    <span class="t-dot t-amber"></span>
+                    <span class="t-dot t-green"></span>
+                    <span class="terminal-title">sumit@usb-ai:~ — live_console</span>
+                </div>
+                <div class="mode-tabs">
+                    <button type="button" class="mode-btn active" data-mode="profile">identity.json</button>
+                    <button type="button" class="mode-btn" data-mode="llama">llama_pendrive.sh</button>
+                    <button type="button" class="mode-btn" data-mode="bharatdrive">bharatdrive_ai.md</button>
+                </div>
+            </div>
+            <div class="terminal-code" id="terminalOutput"></div>
+        </section>
+
+        <section id="domains">
+            <h2 class="section-title"><i class="fa-solid fa-microchip"></i> Core Domains</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Prompt Engineering</h3>
+                    <p>Designing structured system prompts, crisp constraints, and multi-step reasoning instructions that squeeze peak output quality from AI models.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box cyan"><i class="fa-solid fa-brain"></i></div>
+                    <h3>AI &amp; Machine Learning</h3>
+                    <p>Running local Llama models and quantized weights on-device—zero internet, zero cloud servers, and full control over execution.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>NVIDIA Ecosystem</h3>
+                    <p>Tracking GPU acceleration, CUDA performance, and AI compute hardware powering modern machine learning and fast local inference.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box violet"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <h3>Mobile-First Web Dev</h3>
+                    <p>Coding, refining, and shipping clean single-file websites straight to GitHub Pages—fast iteration, zero bloat.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="builds">
+            <h2 class="section-title"><i class="fa-solid fa-rocket"></i> Featured Builds</h2>
+            <div class="grid-2">
+                <div class="card project-card">
+                    <div>
+                        <span class="pill green">Flagship • Offline Llama</span>
+                        <h3>Pendrive Offline Llama AI</h3>
+                        <p>Portable AI setup running Llama models directly from a USB pendrive with no internet connection and no external data servers—100% self-contained.</p>
+                    </div>
+                    <div class="tags">
+                        <span>Llama</span>
+                        <span>Pendrive AI</span>
+                        <span>Zero Cloud</span>
+                        <span>Offline</span>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <span class="pill">Smart Mobility • AI</span>
+                        <h3>BharatDrive.ai</h3>
+                        <p>AI-powered mobility and driving concept focused on smarter vehicle intelligence, route/driver insights, and next-gen Indian road tech.</p>
+                    </div>
+                    <div>
+                        <div class="tags">
+                            <span>BharatDrive.ai</span>
+                            <span>AI Mobility</span>
+                            <span>Smart Drive</span>
+                        </div>
+                        <!-- Replace # with your exact link once dropped -->
+                        <a href="#" class="card-link" id="bharatDriveLink">
+                            BharatDrive.ai Link (Add URL) <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card project-card">
+                    <div>
+                        <span class="pill violet">Web &amp; UI</span>
+                        <h3>Custom Web &amp; Interactive Pages</h3>
+                        <p>Sleek dark-mode portfolios, interactive greeting pages, and custom UI builds shipped fast on GitHub Pages.</p>
+                    </div>
+                    <div class="tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>Glassmorphism</span>
+                        <span>GitHub Pages</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sidequests">
+            <h2 class="section-title"><i class="fa-solid fa-fire"></i> Off-Clock Energy</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <div class="icon-box cyan"><i class="fa-solid fa-film"></i></div>
+                    <h3>Visual Edits</h3>
+                    <p>Punchy photo &amp; reel edits with clean pacing, contrast, and creator energy.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box"><i class="fa-solid fa-wave-square"></i></div>
+                    <h3>Beatboxing</h3>
+                    <p>Vocal percussion grooves and crisp sound textures practiced on the side.</p>
+                </div>
+                <div class="card">
+                    <div class="icon-box violet"><i class="fa-solid fa-chess-knight"></i></div>
+                    <h3>Strategy &amp; Games</h3>
+                    <p>Chess tactics, sharp logic, and competitive problem-solving under pressure.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="connect" class="connect-box">
+            <h2>Built Different. Shipped Fast.</h2>
+            <p>Got an AI idea, Llama pendrive setup question, prompt challenge, or collab pitch? Hit me up on Instagram or check out my GitHub.</p>
+            <div class="btn-row">
+                <a href="https://www.instagram.com/damnbro_sumit/" target="_blank" rel="noopener" class="btn btn-nvidia">
+                    <i class="fa-brands fa-instagram"></i> DM @damnbro_sumit
+                </a>
+                <a href="https://github.com/alphasumit18" target="_blank" rel="noopener" class="btn btn-glass">
+                    <i class="fa-brands fa-github"></i> GitHub Profile
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>Engineered by <span>Sumit Halingali Jain</span> (@damnbro_sumit) • Live on GitHub Pages</p>
+        </footer>
+    </div>
+
+    <div class="toast" id="toast">Full HTML copied to clipboard!</div>
+
+    <script>
+        const modes = {
+            profile: `
+                <div><span class="t-cmd">$</span> cat identity.json</div>
+                <div>{</div>
+                <div>&nbsp;&nbsp;<span class="t-key">"name"</span>: <span class="t-str">"Sumit Halingali Jain"</span>,</div>
+                <div>&nbsp;&nbsp;<span class="t-key">"handle"</span>: <span class="t-str">"@damnbro_sumit"</span>,</div>
+                <div>&nbsp;&nbsp;<span class="t-key">"age"</span>: <span class="t-str">13</span>,</div>
+                <div>&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-str">"Prompt Engineering"</span>, <span class="t-str">"AI &amp; ML"</span>, <span class="t-str">"NVIDIA Tech"</span>, <span class="t-str">"Web Dev"</span>],</div>
+                <div>&nbsp;&nbsp;<span class="t-key">"flagships"</span>: [<span class="t-str">"Offline Llama Pendrive AI"</span>, <span class="t-str">"BharatDrive.ai"</span>]</div>
+                <div>}</div>
+            `,
+            llama: `
+                <div><span class="t-cmd">$</span> ./run_llama_offline.sh --drive=/usb_pendrive --net=0 --cloud=none</div>
+                <div><span class="t-key">[MODE]</span> <span class="t-str">100% Offline | No Internet | No Data Servers</span></div>
+                <div><span class="t-key">[MODEL]</span> <span class="t-str">Llama local weights loaded directly from pendrive</span></div>
+                <div><span class="t-key">[PRIVACY]</span> <span class="t-str">Prompts &amp; responses stay local on hardware</span></div>
+                <div><span class="t-cmd">&gt;&gt;</span> <span class="t-str">Llama ready. Plug in the pendrive and run.</span></div>
+            `,
+            bharatdrive: `
+                <div><span class="t-cmd">$</span> cat bharatdrive_ai.md</div>
+                <div><span class="t-key">PROJECT</span>: <span class="t-str">BharatDrive.ai</span></div>
+                <div><span class="t-key">WHAT_IT_IS</span>: <span class="t-str">AI-driven driving &amp; mobility concept focused on smarter trips, vehicle intelligence &amp; modern Indian road tech</span></div>
+                <div><span class="t-key">STATUS</span>: <span class="t-str">Active build — link slot ready for update</span></div>
+            `
+        };
+
+        const output = document.getElementById('terminalOutput');
+        const buttons = document.querySelectorAll('.mode-btn');
+
+        function renderMode(mode) {
+            output.innerHTML = modes[mode] || modes.profile;
+        }
+
+        buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                buttons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMode(btn.dataset.mode);
+            });
+        });
+
+        renderMode('profile');
+
+        const copyBtn = document.getElementById('copySourceBtn');
+        const toast = document.getElementById('toast');
+
+        copyBtn.addEventListener('click', async () => {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            try {
+                await navigator.clipboard.writeText(fullHtml);
+                toast.textContent = 'Full HTML copied to clipboard!';
+            } catch {
+                toast.textContent = 'Select and copy the code block above.';
+            }
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        });
+    </script>
+</body>
+</html>
